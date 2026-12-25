@@ -1,12 +1,13 @@
 # EnariLab — Fon speech recognition and Fon↔French translation
 
-EnariLab is building open speech and translation infrastructure for **Fon** (Fɔngbe), a low-resource language spoken in Benin and Togo. This repository contains training code, data preparation, evaluation scripts, a model card, and aggregate evaluation results. It does **not** redistribute corpora, audio, or model weights.
+EnariLab is building open speech and translation infrastructure for **Fon** (Fɔngbe), a low-resource language spoken in Benin and Togo. This repository contains training code, data preparation, evaluation scripts, a model card, and aggregate evaluation results. It does **not** redistribute corpora or audio. The FastConformer ASR weights are published separately on Hugging Face: [thelabofferdi/enari-fon-fastconformer-v1](https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1).
 
 ## Repository contents
 
 - `prepare_ffr.py` — downloads the public FFR Daily Dialogues source and rebuilds the deterministic 9,634 / 300 / 200 split.
 - `train.py` — LoRA fine-tuning of `google/madlad400-3b-mt` (bf16/fp16).
 - `train_qlora.py` — 4-bit QLoRA variant that runs on a 16 GB T4.
+- `train_qlora_v2.py` — improved 4-bit QLoRA recipe (rank 64, `lm_head` adaptation, resume support) used for the QLoRA v2 results.
 - `evaluate.py` — WER/CER/chrF++/BLEU with bootstrap confidence intervals.
 - `results/` — aggregate JSON results; see [`results/README.md`](results/README.md).
 - `MODEL_CARD.md` — intended use, limitations, and ethical considerations.
@@ -28,6 +29,8 @@ FastConformer model evaluated on 457 held-out human utterances:
 
 The `wer_*_run3` fields in `results/asr_int8.json` come from a separate run/checkpoint and are not the primary numbers above.
 
+Model weights: [thelabofferdi/enari-fon-fastconformer-v1](https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1) (CC-BY-4.0; base NVIDIA `stt_en_fastconformer_ctc_large` CC-BY-4.0, training data JML-fon-speech-v1 CC-BY-4.0).
+
 ### Machine translation (Fon↔French)
 
 Test set: 200 held-out FFR Fon–French pairs. chrF++ / BLEU:
@@ -37,8 +40,9 @@ Test set: 200 held-out FFR Fon–French pairs. chrF++ / BLEU:
 | NLLB-200 600M zero-shot | 19.84 / 3.21 | 30.37 / 15.57 |
 | NLLB-200 600M fine-tuned | **28.23 / 12.25** | **36.19 / 20.02** |
 | MADLAD-400 3B full fine-tune (52,428 raw pairs) | 20.45 / 7.65 | 31.12 / 16.07 |
+| MADLAD-400 3B QLoRA v2 (9,634 clean pairs) | 21.37 / 8.83 | 29.19 / 13.28 |
 
-The MADLAD row is a separate full fine-tune baseline. The LoRA/QLoRA scripts in this repository train on the 9,634-pair split. The zero-shot MADLAD baseline is not included in the results JSON.
+The MADLAD full fine-tune row is a separate baseline on 52,428 raw pairs. The QLoRA v2 row is the 9,634-pair recipe in `train_qlora_v2.py` (4-bit nf4, LoRA r=64, `lm_head` adaptation, 3 epochs). QLoRA v2 beats the full fine-tune on fr→fon (+0.92 chrF++ / +1.18 BLEU) but is slightly below it on average (25.28 vs 25.79 chrF++) and below NLLB-200 fine-tuned. It is not a commercial release while the FFR license is being clarified. The zero-shot MADLAD baseline is not included in the results JSON.
 
 NLLB-200 is CC-BY-NC-4.0 and is used only as a benchmark/teacher, not as a commercial release. MADLAD-400 is Apache 2.0. The FFR corpus license is being clarified before any commercial release; we do not redistribute the corpus or audio.
 
@@ -92,7 +96,20 @@ python train_qlora.py \
   --max-len 64
 ```
 
-Both training scripts can also rebuild the split automatically if the CSV files are missing. They do not redistribute the corpus.
+`train_qlora_v2.py` is the improved QLoRA recipe used for the QLoRA v2 row: LoRA rank 64, alpha 128, target modules `q/k/v/o/wi_0/wi_1/wo` plus `lm_head`, 3 epochs, save every 200 steps, with resume support:
+
+```bash
+python train_qlora_v2.py \
+  --data-dir ./data \
+  --output-dir ./out_qlora_v2 \
+  --batch-size 8 \
+  --grad-accum 4 \
+  --lr 1e-4 \
+  --epochs 3 \
+  --save-steps 200
+```
+
+All training scripts can also rebuild the split automatically if the CSV files are missing. They do not redistribute the corpus.
 
 ## Evaluation
 
@@ -120,11 +137,13 @@ See [`NOTICE.md`](NOTICE.md) for full attribution and licensing notes. In short:
 - FFR Daily Dialogues: public source; license being clarified; no corpus text redistributed.
 - NLLB-200: CC-BY-NC-4.0, benchmark/teacher use only.
 - MADLAD-400: Apache 2.0.
-- JML corpus and MMS-TTS audio: not redistributed; check their original terms.
+- FastConformer ASR weights: CC-BY-4.0, published at https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1; base NVIDIA `stt_en_fastconformer_ctc_large` CC-BY-4.0, training data JML-fon-speech-v1 CC-BY-4.0.
+- JML corpus and MMS-TTS audio: not redistributed; JML-fon-speech-v1 is CC-BY-4.0, MMS-TTS is CC-BY-NC-4.0.
 
 ## Links
 
 - EnariLab: https://enarilab.xyz
 - Demo: https://demo.enarilab.xyz
+- Hugging Face model: https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1
 - GitHub: https://github.com/thelabofferdi
 - Contact: contact@enarilab.xyz

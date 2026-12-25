@@ -1,6 +1,6 @@
 # Results files
 
-All numbers are aggregate scores. This repository does not redistribute the FFR corpus, audio, or model weights.
+All numbers are aggregate scores. This repository does not redistribute the FFR corpus or audio. The FastConformer ASR weights are published separately on Hugging Face: [thelabofferdi/enari-fon-fastconformer-v1](https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1).
 
 ## `asr_int8.json`
 
@@ -31,6 +31,17 @@ MADLAD-400 3B full fine-tune on 52,428 raw pairs (a separate baseline, not the 9
 
 MADLAD-400 is Apache 2.0.
 
+## `madlad_qlora_v2.json`
+
+MADLAD-400 3B QLoRA v2 on the 9,634-pair clean FFR split (4-bit nf4, LoRA r=64, alpha 128, target modules `q/k/v/o/wi_0/wi_1/wo` + `lm_head`, 3 epochs, batch 8 × grad-accum 4, lr 1e-4).
+
+- `epochs` contains dev scores per epoch; `meilleure_epoch` is epoch 3.
+- Dev epoch 3: fr→fon chrF++ 19.92 / BLEU 7.31; fon→fr chrF++ 27.91 / BLEU 10.67; average 23.91.
+- Test scores: fr→fon chrF++ 21.37 / BLEU 8.83; fon→fr chrF++ 29.19 / BLEU 13.28; `test60_fon_fr` chrF++ 28.88 / BLEU 10.76.
+- QLoRA v2 beats the MADLAD full fine-tune on fr→fon but is slightly below it on average (25.28 vs 25.79 chrF++) and below NLLB-200 fine-tuned. It is not a commercial release while the FFR license is being clarified.
+
+MADLAD-400 is Apache 2.0.
+
 ## `voice_chain.json`
 
 End-to-end voice→French evaluation on 60 FFR phrases with synthetic MMS-TTS Fon audio.
@@ -54,4 +65,5 @@ The synthetic TTS audio is out of domain for the ASR model; human ASR WER is rep
 - FFR Daily Dialogues: public source by Bonaventure Dossou; the license is being clarified before any commercial release. `prepare_ffr.py` downloads the source at runtime and rebuilds the 9,634/300/200 split; no corpus text is stored here.
 - NLLB-200: CC-BY-NC-4.0, benchmark/teacher use only.
 - MADLAD-400: Apache 2.0.
+- FastConformer ASR weights: CC-BY-4.0, published at https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1; base NVIDIA `stt_en_fastconformer_ctc_large` CC-BY-4.0, training data JML-fon-speech-v1 CC-BY-4.0.
 - Code in this repository: Apache 2.0 (see `LICENSE`).

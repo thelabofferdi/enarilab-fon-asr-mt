@@ -1,6 +1,6 @@
 # Licensing and attribution notes
 
-This repository contains **code and aggregate evaluation results only**. It does not redistribute FFR or JML corpora, audio recordings, or model weights.
+This repository contains **code and aggregate evaluation results only**. It does not redistribute FFR or JML corpora or audio recordings. The FastConformer ASR weights are published separately on Hugging Face under CC-BY-4.0: https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1.
 
 ## Code
 
@@ -23,12 +23,15 @@ The code in this repository is released under the Apache License 2.0 (see `LICEN
 
 - Model: `google/madlad400-3b-mt`.
 - License: Apache 2.0.
-- The repository includes LoRA/QLoRA training code for MADLAD-400 3B; model weights are not included.
+- The repository includes LoRA/QLoRA training code for MADLAD-400 3B (`train.py`, `train_qlora.py`, `train_qlora_v2.py`); model weights are not included.
+- QLoRA v2 aggregate results are in `results/madlad_qlora_v2.json`. The FFR training data license is being clarified; do not assume commercial reuse rights for FFR-trained models.
 
 ## FastConformer / NVIDIA NeMo
 
 - The Fon ASR model was trained with NVIDIA NeMo/FastConformer tooling.
-- The ONNX exports and model weights are not included in this repository. Check NVIDIA NeMo and model-specific licenses before redistribution or commercial use.
+- Base model: `nvidia/stt_en_fastconformer_ctc_large`, NVIDIA, CC-BY-4.0.
+- Training data: `JaimeMaLangue/JML-fon-speech-v1`, J'aime Ma Langue (Benin), CC-BY-4.0 (per the dataset card; attribution required).
+- The ONNX exports and model weights are published at https://huggingface.co/thelabofferdi/enari-fon-fastconformer-v1 under CC-BY-4.0. Attribution to EnariLab, NVIDIA and J'aime Ma Langue is required.
 
 ## MMS-TTS
 
@@ -37,7 +40,8 @@ The code in this repository is released under the Apache License 2.0 (see `LICEN
 
 ## JML corpus
 
-- The ASR model was trained and evaluated on JML Fon speech. The corpus and audio are not redistributed by this repository; obtain them from their original providers and follow their terms.
+- The ASR model was trained and evaluated on JML Fon speech (`JaimeMaLangue/JML-fon-speech-v1`). The corpus and audio are not redistributed by this repository; obtain them from their original providers and follow their terms.
+- The JML dataset card lists the corpus under CC-BY-4.0: use, sharing and adaptation, including commercial use, are permitted with attribution to J'aime Ma Langue. Cite Laleye et al. (2026), arXiv:2612.00019.
 
 ## Contact
 
