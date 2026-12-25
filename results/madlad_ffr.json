@@ -1,0 +1,104 @@
+{
+  "modele": "google/madlad400-3b-mt",
+  "donnees": {
+    "train_paires": 52428,
+    "train_exemples": 104856,
+    "dev_paires": 300,
+    "test_paires": 200,
+    "directions": [
+      "fr->fon",
+      "fon->fr"
+    ]
+  },
+  "reglages": {
+    "lr": 0.0001,
+    "epochs": 3,
+    "batch": 32,
+    "grad_accum": 1,
+    "warmup_steps": 500,
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "seed": 20261224
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "global_step": 3277,
+      "dev_fr_fon": {
+        "chrf++": 20.04,
+        "chrf++_sans_tons": 26.6,
+        "bleu": 8.05
+      },
+      "dev_fon_fr": {
+        "chrf++": 27.96,
+        "chrf++_sans_tons": 28.57,
+        "bleu": 11.58
+      },
+      "moyenne_chrf++": 24.0,
+      "eval_seconds": 30.1
+    },
+    {
+      "epoch": 2,
+      "global_step": 6554,
+      "dev_fr_fon": {
+        "chrf++": 21.38,
+        "chrf++_sans_tons": 28.39,
+        "bleu": 7.68
+      },
+      "dev_fon_fr": {
+        "chrf++": 30.07,
+        "chrf++_sans_tons": 30.6,
+        "bleu": 12.54
+      },
+      "moyenne_chrf++": 25.73,
+      "eval_seconds": 20.7
+    },
+    {
+      "epoch": 3,
+      "global_step": 9831,
+      "dev_fr_fon": {
+        "chrf++": 21.49,
+        "chrf++_sans_tons": 28.35,
+        "bleu": 7.39
+      },
+      "dev_fon_fr": {
+        "chrf++": 29.67,
+        "chrf++_sans_tons": 30.22,
+        "bleu": 12.28
+      },
+      "moyenne_chrf++": 25.58,
+      "eval_seconds": 20.4
+    }
+  ],
+  "meilleure_epoch": {
+    "epoch": 2,
+    "global_step": 6554,
+    "dev_fr_fon": {
+      "chrf++": 21.38,
+      "chrf++_sans_tons": 28.39,
+      "bleu": 7.68
+    },
+    "dev_fon_fr": {
+      "chrf++": 30.07,
+      "chrf++_sans_tons": 30.6,
+      "bleu": 12.54
+    },
+    "moyenne_chrf++": 25.73,
+    "eval_seconds": 20.7
+  },
+  "test_fr_fon": {
+    "chrf++": 20.45,
+    "chrf++_sans_tons": 26.57,
+    "bleu": 7.65
+  },
+  "test_fon_fr": {
+    "chrf++": 31.12,
+    "chrf++_sans_tons": 31.61,
+    "bleu": 16.07
+  },
+  "test60_fon_fr": {
+    "chrf++": 31.86,
+    "chrf++_sans_tons": 32.54,
+    "bleu": 14.04
+  }
+}

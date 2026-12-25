@@ -1,0 +1,114 @@
+{
+ "version": "nllb-ffr-2026-12-24",
+ "modele": "facebook/nllb-200-distilled-600M",
+ "donnees": {
+  "train": 9634,
+  "dev": 300,
+  "test": 200,
+  "directions": [
+   "fr->fon",
+   "fon->fr"
+  ],
+  "filtre": "preparer_ffr.py, sans religieux, graines 1 et 2"
+ },
+ "base": {
+  "dev_fr_fon": {
+   "chrf++": 19.85,
+   "chrf++_sans_tons": 31.04,
+   "bleu": 3.84
+  },
+  "dev_fon_fr": {
+   "chrf++": 31.4,
+   "chrf++_sans_tons": 32.05,
+   "bleu": 14.31
+  },
+  "test_fr_fon": {
+   "chrf++": 19.84,
+   "chrf++_sans_tons": 29.83,
+   "bleu": 3.21
+  },
+  "test_fon_fr": {
+   "chrf++": 30.37,
+   "chrf++_sans_tons": 31.02,
+   "bleu": 15.57
+  },
+  "test60_fon_fr": {
+   "chrf++": 31.96,
+   "chrf++_sans_tons": 32.83,
+   "bleu": 15.27
+  }
+ },
+ "fine_tune": {
+  "epochs": [
+   {
+    "epoch": 1,
+    "dev_fr_fon": {
+     "chrf++": 23.43,
+     "chrf++_sans_tons": 33.82,
+     "bleu": 8.07
+    },
+    "dev_fon_fr": {
+     "chrf++": 36.3,
+     "chrf++_sans_tons": 36.96,
+     "bleu": 18.43
+    },
+    "moyenne_chrf++": 29.86
+   },
+   {
+    "epoch": 2,
+    "dev_fr_fon": {
+     "chrf++": 25.0,
+     "chrf++_sans_tons": 35.36,
+     "bleu": 10.21
+    },
+    "dev_fon_fr": {
+     "chrf++": 37.22,
+     "chrf++_sans_tons": 37.97,
+     "bleu": 19.0
+    },
+    "moyenne_chrf++": 31.11
+   },
+   {
+    "epoch": 3,
+    "dev_fr_fon": {
+     "chrf++": 25.47,
+     "chrf++_sans_tons": 35.9,
+     "bleu": 10.31
+    },
+    "dev_fon_fr": {
+     "chrf++": 37.62,
+     "chrf++_sans_tons": 38.37,
+     "bleu": 19.01
+    },
+    "moyenne_chrf++": 31.54
+   }
+  ],
+  "meilleure_epoch": 3,
+  "test": {
+   "test_fr_fon": {
+    "chrf++": 28.23,
+    "chrf++_sans_tons": 36.48,
+    "bleu": 12.25
+   },
+   "test_fon_fr": {
+    "chrf++": 36.19,
+    "chrf++_sans_tons": 36.75,
+    "bleu": 20.02
+   },
+   "test60_fon_fr": {
+    "chrf++": 37.42,
+    "chrf++_sans_tons": 38.16,
+    "bleu": 19.88
+   }
+  }
+ },
+ "reglages": {
+  "lr": 3e-05,
+  "epochs_max": 3,
+  "batch": 16,
+  "num_beams": 4,
+  "max_new_tokens": 128,
+  "seed": 20261224
+ },
+ "duree_heures": 0.83
+}
