@@ -38,7 +38,13 @@ def sans_tons(text: str) -> str:
     return unicodedata.normalize("NFC", "".join(c for c in decomposed if not unicodedata.combining(c)))
 
 
-def load_predictions(path: Path, ref_col: str, hyp_col: str) -> tuple[list[str], list[str]]:
+def load_predictions(
+    path: Path,
+    ref_col: str,
+    hyp_col: str,
+    filter_col: str | None = None,
+    filter_value: str | None = None,
+) -> tuple[list[str], list[str]]:
     if path.suffix.lower() == ".json":
         data = json.loads(path.read_text(encoding="utf-8"))
         refs = data.get("references") or data.get("refs")
@@ -55,6 +61,12 @@ def load_predictions(path: Path, ref_col: str, hyp_col: str) -> tuple[list[str],
         raise ValueError("CSV input is empty")
     if ref_col not in rows[0] or hyp_col not in rows[0]:
         raise ValueError(f"CSV must contain columns {ref_col!r} and {hyp_col!r}; found {list(rows[0])}")
+    if filter_col and filter_value is not None:
+        if filter_col not in rows[0]:
+            raise ValueError(f"CSV must contain filter column {filter_col!r}; found {list(rows[0])}")
+        rows = [row for row in rows if row[filter_col] == filter_value]
+        if not rows:
+            raise ValueError(f"no rows matched {filter_col}={filter_value!r}")
     refs = [nfc(row[ref_col]) for row in rows]
     hyps = [nfc(row[hyp_col]) for row in rows]
     return refs, hyps
@@ -117,10 +129,14 @@ def main() -> None:
     ap.add_argument("--bootstrap", type=int, default=1000, help="number of bootstrap resamples (0 to disable)")
     ap.add_argument("--seed", type=int, default=20261224)
     ap.add_argument("--strip-tones", action="store_true", help="remove combining diacritics before scoring")
+    ap.add_argument("--filter-col", default=None, help="optional CSV column to filter rows (e.g. direction)")
+    ap.add_argument("--filter-value", default=None, help="value to keep in --filter-col")
     ap.add_argument("--output", default=None, help="optional JSON output path")
     args = ap.parse_args()
 
-    refs, hyps = load_predictions(Path(args.input), args.ref_col, args.hyp_col)
+    refs, hyps = load_predictions(
+        Path(args.input), args.ref_col, args.hyp_col, args.filter_col, args.filter_value
+    )
     if args.strip_tones:
         refs = [sans_tons(r) for r in refs]
         hyps = [sans_tons(h) for h in hyps]
