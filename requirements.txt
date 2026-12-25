@@ -1,0 +1,14 @@
+# Training and evaluation dependencies.
+# Tested on Python 3.12 with a Colab T4 (torch 2.14.1+cu130) and on CPU for evaluation.
+# Install the CUDA build of torch that matches your driver; the version below is a floor.
+
+torch>=2.4
+transformers==4.48.3
+peft>=0.14.0
+bitsandbytes>=0.45.0
+accelerate>=1.0.0
+datasets>=3.0.0
+sentencepiece==0.2.3
+sacrebleu==2.6.0
+jiwer==4.0.0
+numpy>=1.26

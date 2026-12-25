@@ -1,0 +1,36 @@
+# Local data and model artifacts (never commit corpora, audio, or weights)
+data/
+out/
+out_*/
+checkpoints/
+*.nemo
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.log
+
+# Predictions may contain corpus text; keep them local
+predictions*.csv
+predictions*.json
+*.pred
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

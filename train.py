@@ -13,8 +13,8 @@ import sacrebleu
 def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="google/madlad400-3b-mt")
-    ap.add_argument("--data-dir", default=str(Path.home() / ".capy/work/kaggle_madlad_lora/data"))
-    ap.add_argument("--output-dir", default=str(Path.home() / ".capy/work/madlad_lora_bf16/out"))
+    ap.add_argument("--data-dir", default="./data")
+    ap.add_argument("--output-dir", default="./out")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--lr", type=float, default=1e-4)

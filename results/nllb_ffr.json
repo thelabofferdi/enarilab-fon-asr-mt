@@ -9,7 +9,7 @@
    "fr->fon",
    "fon->fr"
   ],
-  "filtre": "preparer_ffr.py, sans religieux, graines 1 et 2"
+  "filtre": "prepare_ffr.py, religious filter, seeds 1 and 2"
  },
  "base": {
   "dev_fr_fon": {

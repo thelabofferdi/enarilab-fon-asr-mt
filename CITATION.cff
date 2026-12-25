@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or the reported results, please cite it as below."
+title: "EnariLab: Fon speech recognition and Fon-French machine translation"
+abstract: >-
+  Training code, data preparation, evaluation scripts, and aggregate results for
+  Fon speech recognition (FastConformer, ONNX FP32/INT8) and Fon-French machine
+  translation (NLLB-200 600M fine-tuned on FFR, MADLAD-400 3B LoRA/QLoRA recipe).
+type: software
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: "https://github.com/thelabofferdi/enarilab-fon-asr-mt"
+url: "https://enarilab.xyz"
+authors:
+  - family-names: Kouagou
+    given-names: Fernandez
+    affiliation: "EnariLab"
+    email: "contact@enarilab.xyz"
+keywords:
+  - Fon
+  - Fongbe
+  - low-resource languages
+  - automatic speech recognition
+  - machine translation
+  - Benin
+  - FastConformer
+  - NLLB-200
+  - MADLAD-400
+  - QLoRA

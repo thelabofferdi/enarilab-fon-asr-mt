@@ -1,5 +1,5 @@
 {
- "modele": "/data/results/fon-fastconformer.nemo",
+ "modele": "fon-fastconformer.nemo",
  "onnx_fp32": {
   "WER": {
    "valeur": 15.49,
@@ -44,5 +44,6 @@
  "wer_pytorch": 16.8,
  "wer_pytorch_run3": 17.96,
  "wer_onnx_fp32_run3": 16.81,
- "wer_onnx_int8_run3": 16.99
+ "wer_onnx_int8_run3": 16.99,
+ "taille_onnx_int8_mo": 137.6
 }
