@@ -53,7 +53,22 @@ python train.py \
   --bf16
 ```
 
-Requires a CUDA GPU with bf16 support (L4/A10G/A100/H100). On a 24 GB GPU, use gradient checkpointing (enabled by default). The script downloads the FFR dialogues from the public `ffr-v1` repository and rebuilds the 9,634/300/200 split; it does not redistribute the corpus.
+`train.py` requires a CUDA GPU with bf16 support (L4/A10G/A100/H100). On a 24 GB GPU, use gradient checkpointing (enabled by default).
+
+`train_qlora.py` is the 4-bit QLoRA variant. It loads MADLAD-400 3B in 4-bit (bitsandbytes) and runs on a free Colab T4 (16 GB) with gradient checkpointing:
+
+```bash
+python train_qlora.py \
+  --data-dir ./data \
+  --output-dir ./out_qlora \
+  --batch-size 8 \
+  --grad-accum 4 \
+  --lr 1e-4 \
+  --epochs 3 \
+  --max-len 64
+```
+
+Both scripts download the FFR dialogues from the public `ffr-v1` repository and rebuild the 9,634/300/200 split; they do not redistribute the corpus.
 
 ## License
 
@@ -61,5 +76,6 @@ Code: Apache 2.0. Model weights and datasets remain subject to their own license
 
 ## Links
 
-- EnariLab: https://github.com/thelabofferdi/enarilab-projet (private)
-- Contact: kouagoufernandez2@gmail.com
+- EnariLab: https://enarilab.xyz
+- GitHub: https://github.com/thelabofferdi
+- Contact: contact@enarilab.xyz
